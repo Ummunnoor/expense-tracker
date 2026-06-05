@@ -14,10 +14,16 @@ npm run preview   # preview production build
 
 ## Architecture
 
-Single-file React app (`src/App.jsx`) with all state and logic in one component. No routing, no backend — all data lives in `useState` (not persisted).
+React + Vite app. No routing, no backend — all data lives in `useState` (not persisted).
 
-**State shape:** each transaction has `{ id, description, amount, type, category, date }` where `type` is `"income"` or `"expense"` and `amount` is stored as a string (known bug — causes incorrect totals since string concatenation is used instead of numeric addition).
+**Component tree:**
+- `App` — holds the `transactions` array in state, passes it down to children
+  - `Summary` — receives `transactions`, computes and displays totalIncome, totalExpenses, and balance
+  - `TransactionForm` — owns its own form state, calls `onAdd(transaction)` prop on submit
+  - `TransactionList` — receives `transactions`, owns its own filter state, renders the filtered table
 
-**Categories:** fixed list — `food`, `housing`, `utilities`, `transport`, `entertainment`, `salary`, `other`.
+**Transaction shape:** `{ id, description, amount, type, category, date }` where `type` is `"income"` or `"expense"` and `amount` is a number.
+
+**Categories:** fixed list defined in both `TransactionForm` and `TransactionList` — `food`, `housing`, `utilities`, `transport`, `entertainment`, `salary`, `other`.
 
 **Styling:** plain CSS in `src/App.css`. Classes `income-amount`, `expense-amount`, and `balance-amount` control color for financial figures.
